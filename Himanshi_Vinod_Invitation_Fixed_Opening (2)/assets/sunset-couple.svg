@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Golden sunset framed by palace arches with a couple silhouette">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5a1832"/><stop offset=".55" stop-color="#b86d50"/><stop offset="1" stop-color="#e6b875"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#ffe5ad"/><stop offset="1" stop-color="#f0b76e"/></radialGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#4a1830"/><stop offset="1" stop-color="#210b1a"/></linearGradient>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="610" cy="420" r="190" fill="url(#sun)" opacity=".92"/>
+<path d="M0 650 Q180 580 350 650 T700 640 T1200 620 V900 H0Z" fill="url(#ground)"/>
+<!-- palace arch silhouettes -->
+<path d="M55 900V360 Q55 120 300 120 Q545 120 545 360V900H470V365Q470 205 300 205Q130 205 130 365V900Z" fill="#2a0c20" opacity=".88"/>
+<path d="M700 900V390 Q700 205 900 205 Q1100 205 1100 390V900H1035V395Q1035 270 900 270Q765 270 765 395V900Z" fill="#2a0c20" opacity=".82"/>
+<path d="M0 760 Q300 710 600 760 T1200 745V900H0Z" fill="#210b1a"/>
+<!-- couple silhouettes -->
+<g fill="#210b1a">
+ <path d="M555 690 Q540 625 558 565 Q570 530 595 520 Q625 512 643 540 Q660 575 650 620 L675 760H530Z"/>
+ <circle cx="605" cy="490" r="38"/>
+ <path d="M572 480 Q575 435 613 440 Q650 450 646 495 Q625 470 600 470 Q585 470 572 480Z"/>
+ <path d="M650 580 Q685 555 710 580 Q730 610 715 660 L765 760H660L640 655Z"/>
+ <circle cx="684" cy="520" r="31"/>
+ <path d="M653 515 Q660 475 692 482 Q720 488 716 525 Q694 505 653 515Z"/>
+ <path d="M580 535 Q545 550 530 600 Q515 650 545 670 L560 640 Q550 610 575 585Z"/>
+ <path d="M700 565 Q740 570 755 615 L735 630 Q720 600 695 595Z"/>
+</g>
+<g fill="none" stroke="#d8b77e" stroke-width="3" opacity=".55"><path d="M0 820H1200"/><path d="M0 840H1200"/></g>
+</svg>
