@@ -42,6 +42,7 @@
     }
   }
 
+  if (weddingAudio) weddingAudio.play().catch(() => setMusicStatus("Music will start when you open the invitation"));
   if (playPause) playPause.addEventListener("click", togglePlay);
   if (musicToggle) musicToggle.addEventListener("click", togglePlay);
   if (muteBtn && weddingAudio) muteBtn.addEventListener("click", () => {
@@ -64,6 +65,8 @@
       if (opening.classList.contains("hide")) return;
       opening.classList.add("opened");
       openBtn.disabled = true;
+      // Start the supplied track as the guest opens the invitation (browser-approved user gesture).
+      togglePlay();
       window.setTimeout(() => {
         opening.classList.add("hide");
         document.body.classList.add("invitation-open");

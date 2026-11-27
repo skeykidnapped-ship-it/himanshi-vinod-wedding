@@ -215,3 +215,32 @@ p{font-weight:500}
 @media(max-width:520px){.music-embed-panel{left:12px;right:12px;bottom:82px;width:auto}}
 
 /* Keep the original song stream invisible; only the compact invitation controls show. */
+
+
+/* Client refinement: keep the full police-couple illustration visible in the lower-right gallery tile. */
+.gallery-grid figure:last-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center center;
+  opacity: 1;
+  transform: none !important;
+  background: #f0e5d6;
+}
+.gallery-grid figure:last-child:hover img {
+  transform: none !important;
+}
+.gallery-grid figure:last-child figcaption {
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: rgba(48, 12, 30, .58);
+  font-size: clamp(11px, 1.5vw, 16px);
+}
+@media (min-width: 901px) {
+  .gallery-grid { grid-template-rows: 250px 340px; }
+}
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-rows: 210px 340px; }
+}
