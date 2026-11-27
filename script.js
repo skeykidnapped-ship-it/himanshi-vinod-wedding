@@ -11,58 +11,52 @@
   const menuToggle = document.getElementById("menuToggle");
   const siteNav = document.getElementById("siteNav");
 
-  // Exact requested song. The video is hidden; only the invitation's music controls are visible.
-  const SONG_EMBED_URL = "https://www.youtube-nocookie.com/embed/fQWgxAuTTZ8?autoplay=1&controls=0&playsinline=1&rel=0&enablejsapi=1";
-  const weddingSongFrame = document.getElementById("weddingSongFrame");
-  let musicStarted = false;
+  // Client-provided audio track, played directly from the invitation.
+  const weddingAudio = document.getElementById("weddingAudio");
   let isMuted = false;
-  let isPlaying = false;
 
   function setMusicStatus(message) {
     if (musicStatus) musicStatus.textContent = message;
   }
 
   function setPlaying(playing) {
-    isPlaying = playing;
     if (playPause) {
       playPause.textContent = playing ? "Ⅱ" : "▶";
       playPause.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+      playPause.title = playing ? "Pause music" : "Play music";
     }
     if (musicPlayer) musicPlayer.classList.toggle("is-playing", playing);
     setMusicStatus(playing ? "Music on" : "Music paused");
   }
 
-  function sendYouTubeCommand(func) {
-    if (weddingSongFrame && musicStarted) {
-      weddingSongFrame.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*");
-    }
-  }
-
-  function togglePlay() {
-    if (!weddingSongFrame) return;
-    if (!musicStarted) {
-      weddingSongFrame.src = SONG_EMBED_URL;
-      musicStarted = true;
-      setPlaying(true);
-    } else if (isPlaying) {
-      sendYouTubeCommand("pauseVideo");
-      setPlaying(false);
+  async function togglePlay() {
+    if (!weddingAudio) return;
+    if (weddingAudio.paused) {
+      try {
+        await weddingAudio.play();
+      } catch (error) {
+        setMusicStatus("Tap play again to start music");
+      }
     } else {
-      sendYouTubeCommand("playVideo");
-      setPlaying(true);
+      weddingAudio.pause();
     }
   }
 
   if (playPause) playPause.addEventListener("click", togglePlay);
   if (musicToggle) musicToggle.addEventListener("click", togglePlay);
-
-  if (muteBtn) muteBtn.addEventListener("click", () => {
+  if (muteBtn && weddingAudio) muteBtn.addEventListener("click", () => {
     isMuted = !isMuted;
-    sendYouTubeCommand(isMuted ? "mute" : "unMute");
+    weddingAudio.muted = isMuted;
     muteBtn.textContent = isMuted ? "⊘" : "♪";
     muteBtn.setAttribute("aria-label", isMuted ? "Unmute music" : "Mute music");
     muteBtn.title = isMuted ? "Unmute music" : "Mute music";
   });
+  if (weddingAudio) {
+    weddingAudio.addEventListener("play", () => setPlaying(true));
+    weddingAudio.addEventListener("pause", () => setPlaying(false));
+    weddingAudio.addEventListener("ended", () => setPlaying(false));
+    weddingAudio.addEventListener("error", () => setMusicStatus("Audio could not load — please refresh"));
+  }
 
   // Envelope opening: reveal the invitation after the flap animation.
   if (openBtn && opening) {

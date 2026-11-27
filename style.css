@@ -90,9 +90,6 @@ footer{text-align:center;padding:24px 15px 95px;background:#250514;color:var(--c
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
 
-/* YouTube's player remains off-canvas; the invitation's custom music controls stay visible. */
-.youtube-player-host{position:fixed;width:200px;height:200px;left:-10000px;top:0;overflow:hidden;pointer-events:none}
-.youtube-player-host iframe{width:200px;height:200px;border:0}
 
 
 /* Cinematic golden atmosphere, guestbook and timeline additions */
@@ -156,21 +153,14 @@ footer{text-align:center;padding:24px 15px 95px;background:#250514;color:var(--c
 .closing-art img{width:100%;height:100%;object-fit:contain;object-position:center;background:#260513;opacity:.72}
 .music-player{z-index:40;border:1px solid #d0ad69;background:rgba(45,7,26,.94);box-shadow:0 8px 35px #1a0614aa}
 .music-track a{display:block;color:#f3d99d;font-size:8px;text-decoration:underline;margin-top:2px}
-.youtube-player-host{position:fixed;width:200px;height:120px;left:8px;bottom:8px;z-index:-1;overflow:hidden;opacity:.001;pointer-events:none}
-.youtube-player-host iframe{width:200px;height:120px;border:0}
 @media(max-width:900px){.story-art img,.wedding-art img{min-height:340px}.couple-gallery{grid-template-rows:230px 230px}}
 @media(max-width:680px){
  .opening{padding:13px}.opening-frame{min-height:calc(100dvh - 34px);padding:22px 16px;background:linear-gradient(145deg,rgba(42,7,24,.78),rgba(35,5,18,.66))}.opening-photo{background-position:48% 35%}.opening-title{font-size:clamp(39px,11vw,55px)}.envelope{height:155px;width:min(270px,75vw);margin:18px auto 22px}.opening-ornament{margin-bottom:5px}
  .hero{min-height:92svh}.hero-art img{object-fit:contain;object-position:center center}.hero-shade{background:linear-gradient(0deg,#260513e8 0%,#39091f9c 47%,#39091f48 100%)}
  .story-art img,.wedding-art img{min-height:0;height:auto;aspect-ratio:3/4;object-fit:contain}.wedding-art img{aspect-ratio:3/4}
  .couple-gallery{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,220px);gap:9px}.couple-gallery figure,.couple-gallery figure:nth-child(1),.couple-gallery figure:nth-child(2),.couple-gallery figure:nth-child(3),.couple-gallery figure:nth-child(4),.couple-gallery figure:nth-child(5){grid-column:span 1!important;grid-row:auto!important}.couple-gallery figure:nth-child(5){grid-column:1/-1!important}.couple-gallery img{object-fit:contain}
- .closing{min-height:560px}.closing-art img{object-fit:contain;opacity:.52}.youtube-player-host{width:160px;height:90px;left:4px;bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){.opening-photo{transform:none}}
-/* Keep the YouTube iframe outside the transformed music-control bar. */
-.youtube-player-host{position:fixed;width:200px;height:120px;left:8px;bottom:8px;z-index:1;overflow:hidden;opacity:.001;pointer-events:none}
-.youtube-player-host iframe{width:200px;height:120px;border:0}
-@media(max-width:680px){.youtube-player-host{width:160px;height:90px;left:4px;bottom:4px}}
 /* Premium finishing details across the full invitation */
 .events{background:radial-gradient(ellipse at 50% 0%,#fffaf3 0%,#f5ebdd 55%,#eadcc9 100%)}
 .section-heading h2{letter-spacing:-.02em;text-shadow:0 2px 18px #b89a6218}
@@ -225,5 +215,3 @@ p{font-weight:500}
 @media(max-width:520px){.music-embed-panel{left:12px;right:12px;bottom:82px;width:auto}}
 
 /* Keep the original song stream invisible; only the compact invitation controls show. */
-.youtube-player-host{position:fixed;width:1px;height:1px;left:-10000px;top:0;overflow:hidden;opacity:0;pointer-events:none}
-.youtube-player-host iframe{width:1px;height:1px;border:0}
