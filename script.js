@@ -126,7 +126,7 @@
       const formData = new FormData(rsvpForm);
       const details = {
         name: formData.get("name"),
-        guests: formData.get("guests"),
+        guests: formData.get("attendance") === "Yes" ? formData.get("guests") : "0",
         attendance: formData.get("attendance"),
         message: formData.get("message")
       };

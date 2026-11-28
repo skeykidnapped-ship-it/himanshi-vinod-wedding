@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#39091f">
+  <title>RSVP — Himanshi &amp; Vinod</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#622c42,var(--plum) 65%);color:var(--ivory)}
+    .rsvp-card{width:min(100%,620px);padding:clamp(24px,6vw,56px);border:1px solid var(--gold);outline:1px solid #b89a6240;outline-offset:6px;background:#39091fa0;text-align:center}
+    .rsvp-card h1{font-size:clamp(38px,8vw,66px);margin:10px 0 18px}
+    .rsvp-card h1 em,.rsvp-ornament{color:var(--gold)}
+    .rsvp-ornament{letter-spacing:6px;font-size:24px}
+    .rsvp-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:24px 0 14px}
+    .rsvp-actions a{min-height:48px;padding:12px;font:700 12px/1.4 var(--sans);letter-spacing:.4px}
+    .rsvp-manual{color:var(--champ);font-size:13px}
+    .rsvp-return{display:inline-block;margin-top:14px;color:var(--champ);text-decoration:underline;text-underline-offset:4px}
+    .rsvp-card a:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main class="rsvp-card">
+    <div class="rsvp-ornament" aria-hidden="true">✦ ❦ ✦</div>
+    <p class="eyebrow">HIMANSHI &amp; VINOD · WEDDING RSVP</p>
+    <h1>Thank you for <em>replying!</em></h1>
+    <p>To notify both hosts, open each WhatsApp chat below and tap <strong>Send</strong> in each one.</p>
+    <div class="rsvp-actions">
+      <a class="gold-btn" data-whatsapp href="https://wa.me/919716163735" target="_blank" rel="noopener noreferrer">WhatsApp +91 97161 63735</a>
+      <a class="gold-btn" data-whatsapp href="https://wa.me/917742828533" target="_blank" rel="noopener noreferrer">WhatsApp +91 77428 28533</a>
+    </div>
+    <p id="rsvpManual" class="rsvp-manual">If your reply isn’t prefilled, include your name, whether you’ll attend, and how many guests are coming.</p>
+    <a class="rsvp-return" href="/#rsvp">Return to invitation</a>
+  </main>
+  <script>
+    (() => {
+      let details;
+      try {
+        details = JSON.parse(sessionStorage.getItem("hv-rsvp"));
+        sessionStorage.removeItem("hv-rsvp");
+      } catch {
+        return;
+      }
+
+      if (!details?.name?.trim() || !["Yes", "No"].includes(details.attendance)) return;
+
+      const reply = [
+        "Wedding RSVP for Himanshi & Vinod",
+        `Name: ${details.name.trim()}`,
+        `Attending: ${details.attendance}`
+      ];
+      if (details.attendance === "Yes") reply.push(`Number of guests: ${details.guests}`);
+      if (details.message?.trim()) reply.push(`Note: ${details.message.trim()}`);
+
+      const draft = encodeURIComponent(reply.join("\n"));
+      document.querySelectorAll("[data-whatsapp]").forEach((link) => {
+        link.href += `?text=${draft}`;
+      });
+      document.getElementById("rsvpManual").hidden = true;
+    })();
+  </script>
+</body>
+</html>
