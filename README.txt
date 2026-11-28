@@ -2,7 +2,7 @@ HIMANSHI & VINOD — CINEMATIC WEDDING INVITATION
 
 PREVIEW ON WINDOWS / MAC
 1. Extract this ZIP completely.
-2. Keep index.html, style.css, script.js, thank-you.html and the assets folder together.
+2. Keep index.html, style.css, script.js, thank-you.html, rsvp-confirmation.html and the assets folder together.
 3. Run: python -m http.server 8000
 4. Open http://localhost:8000 in Chrome, Edge, Firefox or Safari.
 
@@ -10,7 +10,7 @@ MUSIC
 The client-provided MP3 recording of “Gaura Shiv Ki Baiyaan Pakad Le - Shiv Gaura Vivah Mangal Geet” is stored in assets/wedding-song.mp3 and plays directly in the invitation. No external player or streaming service is used.
 
 RSVP & GUESTBOOK — IMPORTANT FOR NETLIFY
-Both forms are configured as native Netlify Forms (wedding-rsvp and wedding-guestbook). Local preview cannot receive/store submissions. On the Netlify site, open Forms and make sure form detection is enabled, then deploy this folder. After deployment, submit a test RSVP and check Netlify > Forms > wedding-rsvp > Submissions. Configure an email notification in Netlify if the hosts want submissions emailed to them. If form detection was turned off during deploy, enable it and redeploy.
+Both forms are configured as native Netlify Forms (wedding-rsvp and wedding-guestbook). A plain local file server cannot receive or store submissions. After deployment, submit a test RSVP and confirm it appears under wedding-rsvp in Netlify Forms.
 
 PHOTOS & RESPONSIVE DESIGN
 Keep the assets folder beside the HTML file. The invitation is responsive for mobile, Windows and Mac browsers.
@@ -20,4 +20,4 @@ Venue: Rama Retreat, Bhagwanpura, Pushkar, Ajmer, Rajasthan, India
 
 
 WHATSAPP RSVP NOTIFICATION
-After a guest submits the Netlify RSVP form, the thank-you page provides a WhatsApp button addressed to +91 77428 29533 with the guest's RSVP details prefilled. The guest MUST press Send in WhatsApp; websites cannot silently send WhatsApp messages on a guest's behalf. The RSVP is also submitted to Netlify Forms, provided form detection is enabled and this version is deployed.
+After a guest submits the Netlify RSVP form, the RSVP confirmation page offers two WhatsApp links with the same prefilled RSVP: +91 97161 63735 and +91 77428 28533. The guest opens each chat and presses Send to notify both hosts. WhatsApp delivery is not automatic, and the form submission is recorded separately by Netlify Forms.

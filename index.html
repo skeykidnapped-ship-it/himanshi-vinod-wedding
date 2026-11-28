@@ -258,7 +258,7 @@
       <div class="section-heading reveal"><p class="eyebrow">A LITTLE LOVE TO KEEP FOREVER</p><h2>Leave us a <em>blessing</em></h2><p>Your words will become part of our wedding memories.</p></div>
       <div class="guestbook-layout">
         <div class="guestbook-note reveal"><span class="guestbook-quote" aria-hidden="true">“</span><h3>Every blessing<br>means the world.</h3><p>Share a wish, a memory, or a few heartfelt words for Himanshi & Vinod. We would love to read your message.</p><div class="story-signature">With love, <span>H & V</span></div></div>
-        <form class="guestbook-form reveal" name="wedding-guestbook" method="POST" data-netlify="true" netlify-honeypot="guestbook-bot-field" action="/thank-you.html">
+        <form class="guestbook-form reveal" name="wedding-guestbook" method="POST" data-netlify="true" netlify-honeypot="guestbook-bot-field" action="/thank-you">
           <input type="hidden" name="form-name" value="wedding-guestbook">
           <p class="hidden-honeypot"><label>Leave this field empty <input name="guestbook-bot-field"></label></p>
           <label>Your name<input name="guest-name" autocomplete="name" required maxlength="80" placeholder="Who is sending the blessing?"></label>
@@ -275,20 +275,19 @@
         <h2>Will you <em>join us?</em></h2>
         <p>Your presence would mean the world to us.</p>
       </div>
-      <form id="rsvpForm" class="reveal" name="wedding-rsvp" method="POST" data-netlify="true" netlify netlify-honeypot="bot-field" action="/thank-you.html">
+      <form id="rsvpForm" class="reveal" name="wedding-rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/rsvp-confirmation">
         <input type="hidden" name="form-name" value="wedding-rsvp">
         <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
-        <label>Guest name<input name="name" autocomplete="name" required placeholder="Your full name"></label>
-        <label>Number of guests<select name="guests" required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option></select></label>
+        <label>Guest name<input name="name" autocomplete="name" required maxlength="80" placeholder="Your full name"></label>
+        <label>Number of guests (if attending)<select name="guests" required><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option></select></label>
         <fieldset>
           <legend>Will you attend?</legend>
           <label class="radio-option"><input type="radio" name="attendance" value="Yes" required><span>Joyfully accepting</span></label>
           <label class="radio-option"><input type="radio" name="attendance" value="No"><span>Regretfully declining</span></label>
         </fieldset>
-        <label>Optional message or wishes<textarea name="message" rows="3" placeholder="Write a little note..."></textarea></label>
-        <button class="gold-btn submit-btn" type="submit">SEND RSVP <span aria-hidden="true">→</span></button>
-        <p id="rsvpFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-        <small class="form-disclaimer">After submitting, tap the WhatsApp button on the thank-you page and press Send to notify the hosts directly. Your RSVP is also recorded by the website.</small>
+        <label>Optional message or wishes<textarea name="message" rows="3" maxlength="300" placeholder="Write a little note..."></textarea></label>
+        <button class="gold-btn submit-btn" type="submit">SUBMIT RSVP <span aria-hidden="true">→</span></button>
+        <small class="form-disclaimer">Your RSVP is saved on the website. On the next page, open both WhatsApp chats and tap Send in each to notify both hosts.</small>
       </form>
     </section>
 
