@@ -118,6 +118,22 @@
   countdown();
   window.setInterval(countdown, 1000);
 
+  // Keep the RSVP details for the thank-you page WhatsApp handoff.
+  // Netlify still receives the normal form POST; the guest then confirms Send in WhatsApp.
+  const rsvpForm = document.getElementById("rsvpForm");
+  if (rsvpForm) {
+    rsvpForm.addEventListener("submit", () => {
+      const formData = new FormData(rsvpForm);
+      const details = {
+        name: formData.get("name"),
+        guests: formData.get("guests"),
+        attendance: formData.get("attendance"),
+        message: formData.get("message")
+      };
+      try { sessionStorage.setItem("hv-rsvp", JSON.stringify(details)); } catch (error) {}
+    });
+  }
+
   // Netlify Forms submit natively after deployment; no demo-only interception.
   const revealItems = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

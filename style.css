@@ -244,3 +244,87 @@ p{font-weight:500}
 @media (max-width: 900px) {
   .gallery-grid { grid-template-rows: 210px 340px; }
 }
+
+
+/* Client request: show only Vinod's three shoulder stars and name badge, no faces. */
+.couple-gallery figure.police-detail-tile {
+  grid-column: span 3 !important;
+  grid-row: auto !important;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c9a77b;
+  overflow: hidden;
+}
+.couple-gallery figure.police-detail-tile img {
+  width: 100%;
+  height: 100%;
+  max-height: 250px;
+  object-fit: contain !important;
+  object-position: center;
+  background: #c9a77b;
+  opacity: 1;
+  transform: none !important;
+}
+.couple-gallery figure.police-detail-tile:after { display: none; }
+@media(max-width:680px) {
+  .couple-gallery figure.police-detail-tile {
+    grid-column: 1 / -1 !important;
+    min-height: 165px;
+  }
+  .couple-gallery figure.police-detail-tile img { max-height: 190px; }
+}
+
+
+/* Client-approved gallery layout: three photos above, one wide badge photo below. */
+.couple-gallery {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-template-rows: 260px 190px !important;
+  gap: 14px !important;
+}
+.couple-gallery > figure:nth-child(1),
+.couple-gallery > figure:nth-child(2),
+.couple-gallery > figure:nth-child(3) {
+  grid-column: span 2 !important;
+  grid-row: 1 !important;
+}
+.couple-gallery > figure.police-detail-tile {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  min-height: 0 !important;
+  height: 190px !important;
+  padding: 0 !important;
+  background: #c9a77b !important;
+}
+.couple-gallery > figure.police-detail-tile img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #c9a77b !important;
+}
+@media (max-width: 680px) {
+  .couple-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: 190px 190px 170px !important;
+    gap: 10px !important;
+  }
+  .couple-gallery > figure:nth-child(1),
+  .couple-gallery > figure:nth-child(2) {
+    grid-column: span 1 !important;
+    grid-row: 1 !important;
+  }
+  .couple-gallery > figure:nth-child(3) {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+  }
+  .couple-gallery > figure.police-detail-tile {
+    grid-column: 1 / -1 !important;
+    grid-row: 3 !important;
+    height: 150px !important;
+  }
+}

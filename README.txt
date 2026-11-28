@@ -17,3 +17,7 @@ Keep the assets folder beside the HTML file. The invitation is responsive for mo
 
 Wedding date: 3 December 2026
 Venue: Rama Retreat, Bhagwanpura, Pushkar, Ajmer, Rajasthan, India
+
+
+WHATSAPP RSVP NOTIFICATION
+After a guest submits the Netlify RSVP form, the thank-you page provides a WhatsApp button addressed to +91 77428 29533 with the guest's RSVP details prefilled. The guest MUST press Send in WhatsApp; websites cannot silently send WhatsApp messages on a guest's behalf. The RSVP is also submitted to Netlify Forms, provided form detection is enabled and this version is deployed.
