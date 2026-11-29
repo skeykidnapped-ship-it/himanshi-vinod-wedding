@@ -1,46 +1,51 @@
 
-const rsvpForm = document.getElementById("rsvpForm");
-const rsvpFeedback = document.getElementById("rsvpFeedback");
+(() => {
+  "use strict";
 
-rsvpForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+  // OPEN INVITATION BUTTON
+  const opening = document.getElementById("opening");
+  const openBtn = document.getElementById("openBtn");
 
-  if (!rsvpForm.reportValidity()) return;
+  if (openBtn && opening) {
+    openBtn.addEventListener("click", () => {
+      opening.classList.add("opened");
+      setTimeout(() => {
+        opening.classList.add("hide");
+      }, 1050);
+    });
+  }
 
-  const formData = new FormData(rsvpForm);
+  // WHATSAPP RSVP
+  const rsvpForm = document.getElementById("rsvpForm");
 
-  const name = formData.get("name");
-  const guests = formData.get("guests");
-  const attendance = formData.get("attendance");
-  const message = formData.get("message") || "No additional message";
+  if (rsvpForm) {
+    rsvpForm.addEventListener("submit", (event) => {
+      event.preventDefault();
 
-  const whatsappMessage = `
-✨ WEDDING RSVP ✨
+      if (!rsvpForm.reportValidity()) return;
+
+      const data = new FormData(rsvpForm);
+
+      const name = data.get("name");
+      const guests = data.get("guests");
+      const attendance = data.get("attendance");
+      const message = data.get("message") || "No additional message";
+
+      const whatsappMessage =
+`✨ WEDDING RSVP ✨
 
 Name: ${name}
 Number of Guests: ${guests}
 Attendance: ${attendance}
 
-Message: ${message}
+Message: ${message}`;
 
-Sent from the wedding invitation website.
-  `;
+      const phone = "917742828533";
 
-  const phoneNumber = "917742828533";
+      const url = "https://wa.me/" + phone +
+        "?text=" + encodeURIComponent(whatsappMessage);
 
-  const whatsappURL =
-    `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-  const whatsappWindow = window.open(
-    whatsappURL,
-    "_blank",
-    "noopener,noreferrer"
-  );
-
-  if (!whatsappWindow) {
-    window.location.href = whatsappURL;
+      window.location.href = url;
+    });
   }
-
-  rsvpFeedback.textContent =
-    "Thank you! Please send your RSVP on WhatsApp to confirm.";
-});
+})();
